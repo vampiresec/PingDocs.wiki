@@ -30,7 +30,7 @@
 #this.get("memberOf")!=null ? new org.sourceid.saml20.adapter.attribute.AttributeValue(#groupCnOnly):""
 ```
 
-## 3. Binary data into readable format ObjectGUID
+## 3. Binary data into readable format - ObjectGUID
 
 ```C
 #GUID = #this.get("ds.AD.objectGUID").toString(),  "{" + #GUID.substring(6,8) + #GUID.substring(4,6) + #GUID.substring(2,4) + #GUID.substring(0,2) + "-" +  #GUID.substring(10,12) + #GUID.substring(8,10) + "-" +  #GUID.substring(14,16) + #GUID.substring(12,14) + "-" +  #GUID.substring(16,20) + "-" + #GUID.substring(20,32) + "}"
