@@ -59,7 +59,7 @@ Configuration steps:
 
 - Goto issuance criteria, add below expression.
 
-Expression: #this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).\*cuba.\*|.\*syria.\*|.\*north korea.\*|.\*iran.\*")[?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE](mailto:?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE)
+Expression: `#this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).\*cuba.\*|.\*syria.\*|.\*north korea.\*|.\*iran.\*")[?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE](mailto:?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE)`
 
 <img width="939" height="175" alt="image" src="https://github.com/user-attachments/assets/e688d8c6-c9cc-47c5-97fe-80837cc7ac36" />
 
