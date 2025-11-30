@@ -1,16 +1,16 @@
-POC
+# POC
 
-**Block user access for sanctioned countries using PingOne risk**
+## **Block user access for sanctioned countries using PingOne risk**
 
-Objective:
+## Objective:
 
 Blocking user access for sanctioned countries using PingOne risk.
 
-Background:
+## Background:
 
 User access from sanctioned countries is currently restricted at the PingID level, which is the final step in the authentication process. To enforce this restriction, each application must be manually or via script added to the PingID policy. However, this approach has limitation that applications with names exceeding 20 characters cannot be included in the PingID policy due to naming constraints.
 
-Current Architecture:
+## Current Architecture:
 
 ![image](https://github.com/user-attachments/assets/061341a2-07e7-49c9-a1ba-dd1c3f8b5dd0)
 
@@ -29,11 +29,11 @@ _Limitations:_
 - This policy will be evaluated only after AD authentication is done and user will be sent to Ping ID for this policy evaluation meaning they will be able to see the authentication page from PingFederate and then will be blocked as applicable
 - Ping Risk evaluation is based on multiple factors like anonymous network, ip reputation, user location anomaly, geo location anomaly, impossible travel etc. Person who is changing locations to the sanctioned countries should be flagged by the Ping Risk services for higher risk and will be subjected to this policy
 
-Proposed Solution:
+## Proposed Solution:
 
 The proposed architecture introduces the PingOne Risk Adapter at the PingFederate level to proactively block user access from sanctioned countries, accompanied by a custom message. This enhancement ensures that access restrictions are enforced before reaching PingID, thereby strengthening compliance and security. Unlike the previous solution, where PingFederate applications are not readily available to pingid policy, the new approach provides comprehensive coverage across all applications. Additionally, it effectively addresses and resolves the limitations present in the current policy framework.
 
-Proposed Architecture:
+### Proposed Architecture:
 
 ![image](https://github.com/user-attachments/assets/689df8db-2c60-4a63-89a6-1b5ed16897b8)
 
@@ -44,11 +44,11 @@ _Login flow:_
 - Risk evaluation is performed by PingOne Risk, and the resulting risk assessment and country attribute is forwarded to the Ping Risk Adapter within PingFederate. Based on the assessed the country attribute, issuance criteria will determine user access will be granted or not before redirecting it to pingID.
 - If the evaluated risk level is medium or high, the user is redirected to PingID. Upon successful completion of multi-factor authentication (MFA) via PingID, the user is granted access to the application.
 
-Configurational Items:
+### Configurational Items:
 
 - Ping Risk Adapter
 
-Configuration steps:
+### Configuration steps:
 
 - Login to PingFederate
 - Navigate Authentication -> IDP Adapters -> PingOne Risk Adapter
@@ -58,6 +58,6 @@ Configuration steps:
 
 - Goto issuance criteria, add below expression.
 
-Expression: `#this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*<Add your Country Here>*")?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE`
+        Expression: #this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*<Add your Country Here>*")?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE
 
 - Click on save and replicate the cluster.
