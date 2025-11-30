@@ -12,8 +12,7 @@ User access from sanctioned countries is currently restricted at the PingID leve
 
 Current Architecture:
 
-<img width="940" height="141" alt="image" src="https://github.com/user-attachments/assets/061341a2-07e7-49c9-a1ba-dd1c3f8b5dd0" />
-
+![image](https://github.com/user-attachments/assets/061341a2-07e7-49c9-a1ba-dd1c3f8b5dd0)
 
 _Login Flow:_
 
@@ -36,7 +35,7 @@ The proposed architecture introduces the PingOne Risk Adapter at the PingFederat
 
 Proposed Architecture:
 
-<img width="940" height="270" alt="image" src="https://github.com/user-attachments/assets/689df8db-2c60-4a63-89a6-1b5ed16897b8" />
+![image](https://github.com/user-attachments/assets/689df8db-2c60-4a63-89a6-1b5ed16897b8)
 
 _Login flow:_
 
@@ -55,13 +54,12 @@ Configuration steps:
 - Navigate Authentication -> IDP Adapters -> PingOne Risk Adapter
 - Add "**country**" attribute to PingOne API Response Mappings section, map with value "**/details/country**"
 
-<img width="940" height="214" alt="image" src="https://github.com/user-attachments/assets/c6e67798-7548-45ad-89e6-17870cc6d3f0" />
+![image](https://github.com/user-attachments/assets/c6e67798-7548-45ad-89e6-17870cc6d3f0)
 
 - Goto issuance criteria, add below expression.
 
-Expression: `#this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*cuba.*|.*syria.*|.*north korea.*|.*iran.*")[?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE](mailto:?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE)`
+Expression: `#this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*cuba.*|.*syria.*|.*north korea.*|.*iran.*")?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE`
 
-<img width="939" height="175" alt="image" src="https://github.com/user-attachments/assets/e688d8c6-c9cc-47c5-97fe-80837cc7ac36" />
-
+![image](https://github.com/user-attachments/assets/e688d8c6-c9cc-47c5-97fe-80837cc7ac36)
 
 - Click on save and replicate the cluster.
