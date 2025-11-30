@@ -3,7 +3,7 @@
 
 ## 1. Fetch Group CN values from groups array
 
-```C
+```js
 #groupCnOnly = new java.util.ArrayList(),
 #groups = #this.get("memberOf")!=null ? #this.get("memberOf").getValues() : {},
 #groups.{   
@@ -17,7 +17,7 @@
 
 ## 2. Filter Group CN Based on group name (case insensitive)
 
-```C
+```js
 #groupCnOnly = new java.util.ArrayList(),
 #groups = #this.get("memberOf")!=null ? #this.get("memberOf").getValues() : {},
 #groups.{   
@@ -32,13 +32,13 @@
 
 ## 3. Binary data into readable format - ObjectGUID
 
-```C
+```js
 #GUID = #this.get("ds.AD.objectGUID").toString(),  "{" + #GUID.substring(6,8) + #GUID.substring(4,6) + #GUID.substring(2,4) + #GUID.substring(0,2) + "-" +  #GUID.substring(10,12) + #GUID.substring(8,10) + "-" +  #GUID.substring(14,16) + #GUID.substring(12,14) + "-" +  #GUID.substring(16,20) + "-" + #GUID.substring(20,32) + "}"
 ```
 
 ## 4. Passing `access_token` in SAML Assertion
 
-```C
+```js
 #attrs = new java.util.HashMap(),
 #attrs.put("Subject",this.get("mail")),
 #attrs.put("Email",#this.get("mail")),
@@ -51,7 +51,7 @@
 
 ## 5. Passing roles based on group membership
 
-```C
+```js
 #roles = new java.util.ArrayList(),
 #groups = #this.get("memberOf")!=null? #this.get("memberOf").getValues(),
 #groups.{
@@ -63,18 +63,18 @@
 
 ## 6. Issuance criteria based on groups
 
-```C
+```js
 #this.get("ds.AD.memberOf")!=null?#this.get("ds.AD.memberOf").toString().matches("(?i).*<Group1>.*|.*<Group2>.*"):@java.lang.Boolean@FALSE
 ```
 
 ## 7. Issuance criteria for email validation
 
-```C
+```js
 #this.get("mapped.subject") && #this.get("mapped.subject").toString().matches("^[a-zA-Z0-9_.±]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$")? @java.lang.Boolean@TRUE:@java.lang.Boolean@FALSE
 ```
 
 ## 8. Issuance criteria for restricting access via country/ region
 
-```C
+```js
 #this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*Pakistan.*|.*China.*|.*Russia.*|.*Iran.*")?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE
 ```
