@@ -58,6 +58,8 @@ _Login flow:_
 
 - Goto issuance criteria, add below expression.
 
-        Expression: #this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*<Add your Country Here>*")?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE
+```js
+#this.get("mapped.country")!=null && #this.get("mapped.country").toString().matches("(?i).*<Add your Country Here>*")?@java.lang.Boolean@FALSE:@java.lang.Boolean@TRUE
+```
 
 - Click on save and replicate the cluster.
