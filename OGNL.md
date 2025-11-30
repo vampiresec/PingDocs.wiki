@@ -1,7 +1,5 @@
 
-# OGNL
-
-Documentation: [OGNL Rerfernece](https://commons.apache.org/dormant/commons-ognl/language-guide.html)
+**Documentation**: [OGNL Rerfernece](https://commons.apache.org/dormant/commons-ognl/language-guide.html)
 
 ## 1. Fetch Group CN values from groups array
 
