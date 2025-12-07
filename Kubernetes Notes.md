@@ -41,7 +41,7 @@ nodes:
 ## Pods
 
 - Smallest Deployable unit in the cluster
-- It represents a single instance of a running process in your cluster. 
+- It represents a single instance of a running process in your cluster.
   
 _**Commands:**_
 
@@ -52,6 +52,24 @@ _**Commands:**_
 - `kubectl apply -f <yaml file>` # to update existing pod values from file or create a new
 - `kubectl exec -it <pod-name> -- COMMAND` # Run comands in pod
 
+_**config.yaml**_:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod1
+  labels:
+    app: version1
+    env: test
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+```
+
 ## kubernetes Deployment
 
 Deployment is a higher-level resource object that provides declarative updates for Pods and ReplicaSets. It allows you to define the desired state of your application, including the container image, the number of replicas (instances) to run, and how updates should be rolled out.
@@ -59,10 +77,36 @@ _**Commands:**_
 
 - `kubectl create deployment <name> --image=<image> --replicas=4` # to create deployment with 4
 - `kubectl scale deployment <name> --replicas=<number>` #  to scale up or down replicas
-- `kubectl create deployment sample --image=nginx --dry-run=client -o yaml` # to dry run the deployment 
+- `kubectl create deployment sample --image=nginx --dry-run=client -o yaml` # to dry run the deployment
 - `kubectl rollout restart deployment <name>` # restart the deployment
 - `kubectl rollout undo deployment <name>` # to rollback the changes
 - `kubectl get deloyment --watch` # tail deployment status
+
+_**config.yaml**_:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: sample80
+  name: nginx80deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sample80
+  template:
+    metadata:
+      labels:
+        app: sample80
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        ports:
+        - containerPort: 80
+```
 
 ## kubernetes Services
 
@@ -79,4 +123,17 @@ _**Commands:**_
 
 - `kubectl expose <po|deploy|rc|svc|rs> --port=80` # expose port 80 on resources
 
-cluster 
+_**config.yaml**_:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-clusterip-service
+spec:
+  selector:
+    app: sample80
+  ports:
+  - protocol: TCP
+    port: 80
+```
