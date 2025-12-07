@@ -1,19 +1,29 @@
-# My Kubernetes notes
+# My Kubernetes Notes
 
-## types of local kubernates softwares
+## kubernates softwares
 
-- KinD (Kubernetes in Docker container) (LightWeight)
-- Minikube (Heavy)
-- K3s
+1. Local
+    - KinD (Kubernetes in Docker container) (LightWeight)
+    - Minikube (Heavy)
+    - K3s
+2. Cloud
+    - EKS (AWS Elastic Kubernetes Service)
+    - GKE (Google Kubernetes Engine)
+    - AKS (Azure Kubernetes Service)
+  
+**Note**: Used local softwares KinD & MiniKube for learning pusposes
 
-Used KinD for learning pusposes
-[Official Documetation](https://kind.sigs.k8s.io/)
+## Reference links
+
+- [KinD Documetation](https://kind.sigs.k8s.io/)
+- [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/quick-reference/)
+- [MiniKube Documentation](https://minikube.sigs.k8s.io/docs/)
 
 ## Create cluster
 
 - `kind create` # Create single node consists of control-panel and acts as worker node as well
 - `kind create cluster --name=my-first-cluster`  # Creates cluster with name
-- `kubectl ger nodes` # to get nodes list
+- `kubectl get nodes` # to get nodes list
 - `kind create cluster --config config.yaml` # with config file
 
 _**config.yaml**_:
@@ -31,6 +41,8 @@ nodes:
 ## Pods
 
 - Smallest Deployable unit in the cluster
+- It represents a single instance of a running process in your cluster. 
+  
 _**Commands:**_
 
 - `kubectl run --image=nginx nginx-pod` # Starts nginx pods
@@ -50,6 +62,7 @@ _**Commands:**_
 - `kubectl create deployment sample --image=nginx --dry-run=client -o yaml` # to dry run the deployment 
 - `kubectl rollout restart deployment <name>` # restart the deployment
 - `kubectl rollout undo deployment <name>` # to rollback the changes
+- `kubectl get deloyment --watch` # tail deployment status
 
 ## kubernetes Services
 
@@ -62,4 +75,8 @@ _**types**_:
 3. **loadBalancer** : Exposes the Service externally using a cloud provider's load balancer, providing a dedicated external IP address and often advanced load balancing features.
 4. **externalName** : Maps the Service to an arbitrary DNS name, useful for connecting to external services.
 
-_**Commands**_
+_**Commands:**_
+
+- `kubectl expose <po|deploy|rc|svc|rs> --port=80` # expose port 80 on resources
+
+cluster 
