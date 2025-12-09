@@ -1,6 +1,6 @@
 # My Kubernetes Notes
 
-## kubernates softwares
+## kubernetes softwares
 
 1. Local
     - KinD (Kubernetes in Docker container) (LightWeight)
@@ -223,3 +223,89 @@ for deployment add below fields to access private repository:
       imagePullSecrets:
       - name: regcred
 ```
+
+## Kubernetes Scaling
+
+Kubernetes offers a variety of scaling strategies to ensure applications are performant, resilient, and cost-efficient by dynamically adjusting resources based on demand. These strategies can be broadly categorized into scaling at the pod level and scaling at the cluster level.
+
+![img](images/2025-12-09-16-52-52.png)
+
+### Core Scaling Strategies and Tools
+
+The primary tools for autoscaling in Kubernetes are:
+
+- **Horizontal Pod Autoscaler (HPA)**: This is the most common and native Kubernetes scaling method, which automatically adjusts the number of pod replicas in a Deployment, ReplicaSet, or StatefulSet.
+  - **Triggers**: Typically uses resource metrics like CPU or memory utilization, or can be configured with custom application metrics (e.g., requests per second, queue length) using tools like the Metrics Server or Prometheus.
+  - **Best For**: Stateless applications and web APIs with variable traffic that can be easily distributed across multiple instances.
+![img](images/2025-12-09-18-40-40.png)
+- **Vertical Pod Autoscaler (VPA)**: This tool automatically adjusts the CPU and memory requests and limits for individual containers within a pod.
+  - **Triggers**: Observes historical and real-time resource usage to provide recommendations or automatically apply optimized resource settings.
+  - **Best For**: Stateful applications, batch jobs, or workloads where adding more replicas is inefficient, but existing pods need more powerful resources. VPA can often run in "recommendation mode" first to gather data before making automatic changes.
+
+![img](images/2025-12-09-16-51-56.png)
+
+- **Cluster Autoscaler (CA)**: This operates at the infrastructure level, dynamically adjusting the number of worker nodes in your Kubernetes cluster.
+  - **Triggers**: Responds when pods are marked as Pending because the existing nodes do not have enough available resources to schedule them. It works with cloud providers (AWS, GCP, Azure, etc.) to provision or de-provision nodes.
+  - **Best For**: Complementing HPA to ensure that as more pods are needed, there is sufficient underlying infrastructure to host them.
+
+### Advanced and Specialized Strategies
+
+- **Kubernetes Event-Driven Autoscaling (KEDA)**: A flexible, open-source project that allows workloads to scale based on external event sources beyond standard CPU/memory metrics.
+  - **Triggers**: Supports a wide range of triggers like messages in a Kafka or RabbitMQ queue, SQS, or even cron schedules.
+  - **Best For**: Event-driven microservices or applications that can scale to zero replicas when idle, enabling significant cost savings and a serverless-like experience within Kubernetes.
+  
+- **Predictive Autoscaling**: This advanced strategy uses machine learning and historical data analysis to anticipate future load and proactively scale resources before a traffic spike actually occurs.
+  - **Best For**: Workloads with highly predictable traffic patterns (e.g., a daily lunch rush or Black Friday sale events) where the latency of reactive scaling (HPA/CA) is unacceptable.
+
+### Key Best Practices
+
+- **Combine Autoscaler**s: HPA and CA work hand-in-hand to manage application load and underlying infrastructure capacity. VPA can optimize resource requests for the pods themselves.
+- **Define Requests and Limits**: Accurate resource requests and limits for your pods are crucial. The Kubernetes scheduler uses these values to decide where to place pods and when to trigger the Cluster Autoscaler.
+- **Monitor Thoroughly**: Use monitoring tools like Prometheus and Grafana to gain visibility into your cluster's performance and identify bottlenecks or misconfigurations in your scaling strategy.
+- **Overprovisioning (Optional Trade-off)**: For latency-sensitive applications, you can intentionally overprovision nodes using "pause pods" with low priority. This ensures an empty, ready node is usually available immediately, trading off some cost for faster scaling speed.
+
+## Kubernetes Metric Server
+
+![img](images/2025-12-09-17-48-55.png)
+
+- Installing metric-server via minikube: `minikube addons enable metrics-server`
+- Intalling via kubectl: `kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
+
+## Kubernetes resources requests
+
+Kubernetes resource requests and limits for CPU and memory are defined within the resources field of a container specification in a Pod or Deployment YAML manifest.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+  - name: my-container
+    image: nginx
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "100m"
+      limits:
+        memory: "256Mi"
+        cpu: "200m"
+```
+
+**Explanation of the fields:**
+
+- **resources**: This is the top-level key under which resource requests and limits are defined for a container.
+- **requests**: This section specifies the minimum amount of resources that Kubernetes guarantees to allocate to the container.
+  - **memory**: The amount of memory requested. Common units include Mi (Mebibytes) and Gi (Gibibytes).
+  - **cpu**: The amount of CPU requested. Units are expressed in "milliCPU" (e.g., 100m means 0.1 CPU core) or as whole numbers (e.g., 1 for 1 CPU core).
+- **limits**: This section specifies the maximum amount of resources that the container is allowed to consume. If a container exceeds its memory limit, it will be terminated. If it exceeds its CPU limit, it will be throttled.
+  - **memory**: The maximum amount of memory the container can use.
+  - **cpu**: The maximum amount of CPU the container can use.
+
+**Important Considerations:**
+
+- **Units**: Be consistent with the units used for memory (e.g., Mi, Gi) and CPU (e.g., m, whole numbers)  
+- **Requests vs. Limits**: Requests are for scheduling and guaranteed resources, while limits are for runtime enforcement and preventing resource exhaustion.
+- **Default Values**: If requests and limits are not explicitly set, Kubernetes might apply default values configured at the namespace level via LimitRange objects.
+- **Impact**: Properly configuring requests and limits is crucial for cluster stability, efficient resource utilization, and preventing resource starvation or excessive resource consumption by individual containers.
